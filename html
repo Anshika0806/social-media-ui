@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media UI</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Navigation Bar -->
+    <nav class="bg-black text-white px-6 py-4 shadow-lg">
+        <div class="flex items-center justify-between max-w-6xl mx-auto">
+            <div class="flex items-center space-x-8">
+                <div class="text-xl font-bold">SideBar</div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-gray-300 transition-colors">Home</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">Features</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">Pricing</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">FAQs</a>
+                    <a href="#" class="hover:text-gray-300 transition-colors">About</a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size="20"></i>
+                    <input 
+                        type="text" 
+                        placeholder="Search..." 
+                        class="pl-10 pr-4 py-2 bg-white text-gray-800 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-transparent"
+                    />
+                </div>
+                <button class="px-4 py-2 text-black bg-white rounded-lg hover:bg-gray-100 transition-colors">
+                    Login
+                </button>
+                <button class="px-4 py-2 bg-yellow-400 text-gray-800 rounded-lg hover:bg-yellow-500 transition-colors font-medium">
+                    Sign Up
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex max-w-6xl mx-auto">
+        <!-- Left Sidebar -->
+        <aside class="w-64 bg-black shadow-md min-h-screen p-6">
+            <div class="space-y-4">
+                <button class="w-full flex items-center space-x-3 px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors" onclick="showHome()">
+                    <i data-lucide="home" size="20"></i>
+                    <span>Home</span>
+                </button>
+                <button class="w-full flex items-center space-x-3 px-4 py-3 text-gray-300 hover:bg-gray-800 hover:text-white rounded-lg transition-colors" onclick="showCreatePost()">
+                    <i data-lucide="plus" size="20"></i>
+                    <span>Create Post</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <div class="max-w-2xl mx-auto space-y-6" id="postsContainer">
+                
+                <!-- First Post -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">
+                                U
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">User</h3>
+                                <p class="text-gray-500 text-sm">2 hours ago</p>
+                            </div>
+                        </div>
+                        
+                        <h2 class="text-xl font-bold text-gray-900 mb-2">I want to learn advance react</h2>
+                        <p class="text-gray-600 mb-4">Advance react will be covered after this project</p>
+                        
+                        <div class="flex space-x-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-500 text-white text-sm rounded-full">Advanced</span>
+                            <span class="px-3 py-1 bg-blue-500 text-white text-sm rounded-full">React</span>
+                            <span class="px-3 py-1 bg-blue-500 text-white text-sm rounded-full">Learning</span>
+                        </div>
+                        
+                        <div class="bg-teal-50 text-teal-800 p-4 rounded-lg mb-4">
+                            <p>This post has been reached by 10000 people.</p>
+                        </div>
+                        
+                        <div class="flex items-center space-x-6 text-gray-500">
+                            <button class="flex items-center space-x-2 hover:text-red-500 transition-colors" onclick="likePost(this)">
+                                <i data-lucide="heart" size="20"></i>
+                                <span>Like</span>
+                            </button>
+                            <button class="flex items-center space-x-2 hover:text-blue-500 transition-colors">
+                                <i data-lucide="message-circle" size="20"></i>
+                                <span>Comment</span>
+                            </button>
+                            <button class="flex items-center space-x-2 hover:text-green-500 transition-colors">
+                                <i data-lucide="share" size="20"></i>
+                                <span>Share</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Second Post -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">
+                                U
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">User</h3>
+                                <p class="text-gray-500 text-sm">5 hours ago</p>
+                            </div>
+                        </div>
+                        
+                        <h2 class="text-xl font-bold text-gray-900 mb-2">I am learning React</h2>
+                        <p class="text-gray-600 mb-4">I am learning React with practical approach using projects</p>
+                        
+                        <div class="flex space-x-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-500 text-white text-sm rounded-full">Learning</span>
+                            <span class="px-3 py-1 bg-blue-500 text-white text-sm rounded-full">JavaScript</span>
+                            <span class="px-3 py-1 bg-blue-500 text-white text-sm rounded-full">React</span>
+                        </div>
+                        
+                        <div class="bg-teal-50 text-teal-800 p-4 rounded-lg mb-4">
+                            <p>This post has been reached by 10000 people.</p>
+                        </div>
+                        
+                        <div class="flex items-center space-x-6 text-gray-500">
+                            <button class="flex items-center space-x-2 hover:text-red-500 transition-colors" onclick="likePost(this)">
+                                <i data-lucide="heart" size="20"></i>
+                                <span>Like</span>
+                            </button>
+                            <button class="flex items-center space-x-2 hover:text-blue-500 transition-colors">
+                                <i data-lucide="message-circle" size="20"></i>
+                                <span>Comment</span>
+                            </button>
+                            <button class="flex items-center space-x-2 hover:text-green-500 transition-colors">
+                                <i data-lucide="share" size="20"></i>
+                                <span>Share</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Third Post -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">
+                                U
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">User</h3>
+                                <p class="text-gray-500 text-sm">1 day ago</p>
+                            </div>
+                        </div>
+                        
+                        <h2 class="text-xl font-bold text-gray-900 mb-2">Going to Mumbai</h2>
+                        <p class="text-gray-600 mb-4">Hi Friends, I am going to Mumbai for my vacations.</p>
+                        
+                        <div class="flex items-center space-x-6 text-gray-500">
+                            <button class="flex items-center space-x-2 hover:text-red-500 transition-colors" onclick="likePost(this)">
+                                <i data-lucide="heart" size="20"></i>
+                                <span>Like</span>
+                            </button>
+                            <button class="flex items-center space-x-2 hover:text-blue-500 transition-colors">
+                                <i data-lucide="message-circle" size="20"></i>
+                                <span>Comment</span>
+                            </button>
+                            <button class="flex items-center space-x-2 hover:text-green-500 transition-colors">
+                                <i data-lucide="share" size="20"></i>
+                                <span>Share</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Create Post Form (Hidden by default) -->
+            <div class="max-w-2xl mx-auto hidden" id="createPostForm">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4">Create New Post</h2>
+                    <form onsubmit="createPost(event)">
+                        <div class="mb-4">
+                            <input 
+                                type="text" 
+                                placeholder="Post title..." 
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                id="postTitle"
+                                required
+                            />
+                        </div>
+                        <div class="mb-4">
+                            <textarea 
+                                placeholder="What's on your mind?" 
+                                rows="4"
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+                                id="postContent"
+                                required
+                            ></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <input 
+                                type="text" 
+                                placeholder="Tags (comma separated)" 
+                                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                id="postTags"
+                            />
+                        </div>
+                        <div class="flex space-x-3">
+                            <button 
+                                type="submit" 
+                                class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+                            >
+                                Post
+                            </button>
+                            <button 
+                                type="button" 
+                                onclick="showHome()" 
+                                class="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors"
+                            >
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
